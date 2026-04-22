@@ -1,0 +1,75 @@
+-- Table management
+CREATE TABLE users (id INT, name VARCHAR, age INT, score FLOAT);
+
+-- Data manipulation
+INSERT INTO users VALUES (1, 'Alice', 25, 95.5);
+INSERT INTO users VALUES (2, 'Bob', 24, 92.5);
+INSERT INTO users VALUES (3, 'Charlie', 17, 89.5);
+INSERT INTO users VALUES (4, 'John', 26, 77);
+INSERT INTO users VALUES (5, 'Alpha', 22, 92.5);
+SELECT * FROM users;
+UPDATE users SET score = 98.0 WHERE id = 1;
+SELECT * FROM users
+DELETE FROM users WHERE age < 18;
+SELECT * FROM users;
+
+-- Complex WHERE
+SELECT * FROM users WHERE age > 20 AND score >= 90;
+
+SELECT * FROM users WHERE age IN (25, 30, 35);
+SELECT * FROM users WHERE score BETWEEN 80 AND 100;
+SELECT * FROM users WHERE (age > 25 OR score > 90) AND name != 'Bob';
+
+-- GROUP BY TABLE
+CREATE TABLE student (
+    id INT,
+    name VARCHAR,
+    score FLOAT
+);
+
+INSERT INTO student VALUES (1, 'Alice', 85.5);
+INSERT INTO student VALUES (1, 'Alice', 90.0);
+INSERT INTO student VALUES (1, 'Alice', 78.0);
+
+INSERT INTO student VALUES (2, 'Bob', 88.0);
+INSERT INTO student VALUES (2, 'Bob', 92.5);
+
+INSERT INTO student VALUES (3, 'Charlie', 70.0);
+INSERT INTO student VALUES (3, 'Charlie', 75.5);
+INSERT INTO student VALUES (3, 'Charlie', 80.0);
+
+
+-- GROUP BY with aggregates
+SELECT id, COUNT(*), AVG(score), MAX(score)
+FROM student
+GROUP BY id;
+
+-- ORDER BY
+SELECT * FROM student ORDER BY score DESC, name ASC;
+
+-- JOINs
+CREATE TABLE orders (
+    order_id INT,
+    user_id INT,
+    product VARCHAR
+);
+INSERT INTO orders VALUES (1, 1, 'Laptop');
+INSERT INTO orders VALUES (2, 2, 'Phone');
+INSERT INTO orders VALUES (3, 2, 'Keyboard');
+INSERT INTO orders VALUES (4, 4, 'Mouse');
+INSERT INTO orders VALUES (5, 5, 'Tablet');
+
+SELECT users.name, orders.product
+FROM users
+INNER JOIN orders
+ON users.id = orders.user_id;
+
+-- Deleting tables
+DROP TABLE users;
+
+-- System commands
+SHOW TABLES;
+SHOW STATS;
+SHOW LOCKS;
+HELP;
+EXIT;
